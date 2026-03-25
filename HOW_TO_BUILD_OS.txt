@@ -1,0 +1,215 @@
+╔══════════════════════════════════════════════════════════════╗
+║   SEMMI - HOW TO BUILD & RUN A CUSTOM OPERATING SYSTEM      ║
+╚══════════════════════════════════════════════════════════════╝
+
+WHAT IS SEMMI?
+==============
+SEMMI is a CLI tool that lets you CREATE and RUN custom virtual 
+operating systems using simple text commands!
+
+QUICK START (3 STEPS)
+====================
+
+STEP 1: Create Your OS
+─────────────────────
+python semmi.py create MyOS --description "My first OS"
+
+This creates a project at:
+  C:\Users\<username>\SEMMI_Projects\MyOS\
+    ├── commands.tc      (Text command definition)
+    └── MyOS.sem         (Runnable OS file)
+
+STEP 2: Customize Your OS
+────────────────────────
+Add applications:
+  python semmi.py add-app MyOS TextEditor --path /bin/editor
+  python semmi.py add-app MyOS Calculator --path /bin/calc
+
+Add folders:
+  python semmi.py add-folder MyOS Documents --path /home
+  python semmi.py add-folder MyOS Pictures --path /home
+
+Add files:
+  python semmi.py add-file MyOS readme.txt --path / --content "Hello!"
+
+STEP 3: Run Your OS!
+───────────────────
+python semmi.py run SEMMI_Projects/MyOS/MyOS.sem
+
+Then explore inside:
+  ls           - List files
+  cd Documents - Change directory
+  apps         - See installed apps
+  run TextEditor - Launch an app
+  status       - Check system info
+  help         - See all commands
+
+
+ADVANCED: Build Using TEXT COMMANDS (TC)
+=========================================
+
+Create file: my_os.tc
+
+------- FILE CONTENT -------
+OS: DesktopOS -> A custom desktop OS
+DESKTOP: blue_sky
+FOLDER: Applications @ /
+FOLDER: Documents @ /home
+FILE: readme.txt @ /home = Welcome!
+APP: TextEditor -> /bin/editor @ text.png
+APP: Browser -> /bin/firefox @ browser.png
+SETTING: theme = dark
+SHORTCUT: Ctrl+Alt+T -> Terminal
+------- END FILE -------
+
+Then import it:
+python semmi.py import my_os.tc DesktopOS
+
+Run it:
+python semmi.py run SEMMI_Projects/DesktopOS/DesktopOS.sem
+
+
+EXAMPLE: Using Provided Templates
+==================================
+
+SEMMI comes with example OS definitions!
+
+Import Linux:
+  python semmi.py import examples/Linux.tc LinuxOS
+
+Import Windows:
+  python semmi.py import examples/Windows.tc WindowsOS
+
+Import MacOS:
+  python semmi.py import examples/MacOS.tc MacosOS
+
+Then run any of them:
+  python semmi.py run SEMMI_Projects/LinuxOS/LinuxOS.sem
+
+
+THE SEM- COMMAND
+================
+
+For easier running, use SEM- instead of "python semmi.py run":
+
+  SEM- SEMMI_Projects/MyOS/MyOS.sem
+
+To enable SEM- command globally:
+  1. Press Windows key + X
+  2. Click "Environment Variables"
+  3. Click "New" and add:
+     Variable: SEM_PATH
+     Value: C:\Users\<username>\Desktop\SEMMI
+  4. Add to PATH: %SEM_PATH%
+  5. Restart terminal
+
+Then you can use:
+  SEM- SEMMI_Projects/MyOS/MyOS.sem
+
+
+HANDS-ON TUTORIAL
+=================
+
+Run the interactive guide:
+  python build_guide.py
+
+
+IMPORTANT COMMANDS REFERENCE
+============================
+
+CREATE & MANAGE PROJECTS:
+  python semmi.py create <name>          Create new OS
+  python semmi.py list                   List all projects
+  python semmi.py delete <name>          Delete project
+
+ADD COMPONENTS:
+  python semmi.py add-app <os> <app>        Add app
+  python semmi.py add-folder <os> <folder>  Add folder
+  python semmi.py add-file <os> <file>      Add file
+
+RUN & VALIDATE:
+  python semmi.py run <file.sem>         Run OS
+  python semmi.py validate <file.sem>    Check if valid
+
+EXPORT & IMPORT:
+  python semmi.py export <os> <json>     Export to JSON
+  python semmi.py import <json> <os>     Import from JSON
+
+
+INSIDE THE OS SHELL
+===================
+
+FILE SYSTEM:
+  ls              List files
+  cd <path>       Change directory
+  pwd             Show current path
+  cat <file>      View file content
+  echo <text>     Print text
+  tree            Show directory tree
+
+APPLICATIONS:
+  apps            List installed apps
+  run <app>       Launch application
+  ps              Show running processes
+
+SYSTEM:
+  status, stats   System information
+  help            Show all commands
+  clear           Clear screen
+  exit, quit      Exit OS
+
+
+YOUR PROJECTS LOCATION
+======================
+
+All your OS projects are saved in:
+  C:\Users\munky\SEMMI_Projects\
+
+Browse there to see:
+  - TestOS
+  - TestOS2
+  - MyOS
+  etc.
+
+Each project has:
+  - commands.tc (editable definition file)
+  - .sem file (binary runnable OS)
+
+
+WHAT YOU CAN BUILD
+==================
+
+With SEMMI, you can simulate:
+  ✓ Custom operating systems
+  ✓ File systems and directories
+  ✓ Applications and launchers
+  ✓ System settings and shortcuts
+  ✓ Process management
+  ✓ Memory/resource monitoring
+
+
+SHARE YOUR OS
+=============
+
+Export to JSON (human-readable):
+  python semmi.py export MyOS myos.json
+
+Share myos.json with others, they can import:
+  python semmi.py import myos.json MyOS
+
+
+NEED HELP?
+==========
+
+Commands help:
+  python semmi.py --help
+
+Interactive tutorial:
+  python build_guide.py
+
+Quick reference:
+  Open QUICK_REFERENCE.md
+
+═══════════════════════════════════════════════════════════════
+
+Now go create your custom OS! 🚀
